@@ -84,3 +84,24 @@ variable "desired_count" {
   type        = number
   default     = 1
 }
+
+variable "cloudfront_aliases" {
+  type = list(string)
+  default = []
+}
+
+variable "cloudfront_acm_arn" {
+  description = "ACM certificate ARN in us-east-1 for CloudFront (if using custom domain)"
+  type        = string
+  default     = ""
+}
+
+variable "cloudfront_default_root_object" {
+  type    = string
+  default = ""
+}
+
+variable "cloudfront_price_class" {
+  type    = string
+  default = "PriceClass_100"
+}

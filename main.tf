@@ -39,3 +39,15 @@ module "ecs" {
   alb_target_group_arn = module.alb.target_group_arn
   alb_sg_id           = module.alb.alb_sg_id
 }
+
+module "cloudfront" {
+  source = "./modules/cloudfront"
+
+  origin_domain_name       = module.alb.alb_dns_name
+  origin_protocol_policy   = "http-only"   # or "https-only" if ALB has HTTPS listener
+  aliases                  = var.cloudfront_aliases    # optional custom domains
+  acm_certificate_arn      = var.cloudfront_acm_arn    # optional; must be in us-east-1
+  default_root_object      = var.cloudfront_default_root_object
+  price_class              = var.cloudfront_price_class
+  enabled                  = true
+}
